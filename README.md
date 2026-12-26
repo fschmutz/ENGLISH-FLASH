@@ -33,7 +33,7 @@ britannique exigeante : jusqu'au GCSE puis au-delà.
 |---|---|
 | <img src="docs/screenshots/gcse.png" alt="Une question de niveau 4 sur le registre : quelle phrase est la plus formelle" width="200"> | <img src="docs/screenshots/dictee.png" alt="La dictée : bouton Réécouter et phrase tapée au clavier de la borne" width="200"> |
 
-Les captures sont prises avec un prénom fictif.
+Les captures sont prises sans prénom.
 
 ## Niveaux
 

@@ -21,7 +21,7 @@ documentation du dépôt ; il vient du modèle
 
 ## Screenshots
 
-Captures de la borne, prises avec un prénom fictif.
+Captures de la borne, prises sans prénom.
 
 ![Écran de choix : cinq niveaux, dont quatre fermés, puis les entraînements du niveau 1](https://github.com/fschmutz/english-flash/raw/main/docs/screenshots/setup.png)
 
