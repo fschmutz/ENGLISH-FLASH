@@ -11,7 +11,7 @@ Arcade d'anglais dans le navigateur, cinq niveaux. Rien n'est envoyé.
 ---
 
 Borne d'arcade, petite sœur de [calcul-flash](https://github.com/fschmutz/calcul-flash) et de
-[physique-flash](https://github.com/fschmutz/physique-flash). Prénom, puis niveau / entraînement / difficulté / durée.
+[physique-flash](https://github.com/fschmutz/physique-flash). Niveau / entraînement / difficulté / durée, prénom facultatif.
 Manche chronométrée, séries à multiplicateur, récap de fin de manche, **Rejouer les erreurs** qui repasse
 exactement les questions ratées. Consignes en français, contenu en anglais, tout hors ligne.
 
@@ -53,7 +53,7 @@ l'appareil : rien ne part sur le réseau. Sans voix anglaise, un message en fran
 une, et la manche ne se lance pas.
 
 Le niveau suivant s'ouvre à 85 % de réussite sur le niveau d'avant, sur une manche d'au moins 10 questions.
-Le meilleur pourcentage par niveau et par joueur reste dans `localStorage`. **Mode parent : ouvrir tous les
+Le meilleur pourcentage par niveau reste dans `localStorage`, pour tout l'appareil. **Mode parent : ouvrir tous les
 niveaux** lève le verrou. Au démarrage, c'est toujours le niveau 1.
 
 ## Entraînements du niveau 1
@@ -78,8 +78,9 @@ de suggestion, l'orthographe reste celle de l'élève. Majuscules et espaces en 
 
 ## Vie privée
 
-Pas de compte, pas de réseau, pas d'analytics, pas de police distante. Seuls le prénom et les records locaux
-vont dans `localStorage`. La CSP est `default-src 'self'`. Les polices sont celles du système.
+Pas de compte, pas de réseau, pas d'analytics, pas de police distante. Seuls les records, la réussite
+par niveau et le mode parent vont dans `localStorage`. Le prénom est facultatif, reste dans l'onglet et n'est
+jamais gardé. La CSP est `default-src 'self'`. Les polices sont celles du système.
 
 ## En local
 

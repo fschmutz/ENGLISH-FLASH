@@ -239,6 +239,7 @@ test('le service worker met en cache chaque script, et les versions concordent',
   for (const f of readdirSync(new URL('../js/', import.meta.url))) assert.ok(sw.includes(`'./js/${f}'`), f);
   const v = JSON.parse(readFileSync(new URL('../version.json', import.meta.url), 'utf8')).version;
   assert.ok(readFileSync(new URL('../js/version.js', import.meta.url), 'utf8').includes(`'${v}'`));
+  assert.ok(sw.startsWith(`const CACHE = 'english-flash-${v}';`), 'sans nouveau nom de cache, la version ne part pas');
 });
 
 test("aucun script n'appelle le réseau, sauf version.json", () => {

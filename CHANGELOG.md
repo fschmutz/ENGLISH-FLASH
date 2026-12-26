@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.26.1
+
+- Le prénom commence vide et devient facultatif : chaque phrase du jeu se lit bien sans lui. Un prénom tapé reste
+  dans l'onglet, il n'est jamais écrit sur l'appareil, et ce qu'une version d'avant avait gardé est effacé au
+  premier lancement.
+- Les records et la réussite par niveau valent pour l'appareil, plus pour un prénom. Le meilleur de chaque ancien
+  tableau est repris : aucun record perdu, aucun niveau refermé.
+- `js/store.js` est le seul module qui touche à `localStorage`, et un test échoue si un prénom y est écrit.
+
 ## 2026.11.14.3
 
 Quatre niveaux au-dessus de l'Unit 4, pour aller jusqu'à l'anglais d'une école britannique exigeante.

@@ -1,4 +1,4 @@
-const CACHE = 'english-flash-v3';
+const CACHE = 'english-flash-2026.12.26.1';
 const SHELL = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const SHELL = [
   './js/levels.js',
   './js/engine.js',
   './js/progress.js',
+  './js/store.js',
+  './js/lines.js',
   './js/fx.js',
   './js/version.js',
   './assets/favicon.svg',

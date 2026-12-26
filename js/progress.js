@@ -1,12 +1,12 @@
 /**
- * Déblocage des niveaux. Pur, sans DOM : la borne lit et écrit l'objet dans localStorage.
+ * Déblocage des niveaux. Pur, sans DOM : js/store.js garde l'objet sur l'appareil.
  * Le niveau n+1 s'ouvre quand une manche d'au moins MIN_QUESTIONS questions du niveau n
  * atteint UNLOCK_PCT % de réussite. Le niveau 1 est toujours ouvert.
  */
 export const UNLOCK_PCT = 85;
 export const MIN_QUESTIONS = 10;
 
-/** Meilleure réussite (en %) par niveau, pour un joueur. */
+/** Meilleure réussite (en %) par niveau, sur l'appareil. */
 export function record(best, stage, good, total) {
   const out = { ...(best || {}) };
   if (total < MIN_QUESTIONS) return out;

@@ -3,6 +3,8 @@ import { FAM, isCorrect } from './generate.js';
 import { createDealer } from './engine.js';
 import { STAGES, STAGE_MODES, STAGE_FAM } from './levels.js';
 import { record, isUnlocked, UNLOCK_PCT, MIN_QUESTIONS } from './progress.js';
+import { createStore, recordKey } from './store.js';
+import { LINES } from './lines.js';
 
 /** Une décimale à la française pour les secondes du récap. */
 const fr = (n) => (Math.round(n * 1e6) / 1e6).toString().replace('.', ',');
@@ -10,16 +12,10 @@ import { createFX } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
 
-const LS_PLAYER = 'english-flash-player';
-const LS_RECORDS = 'english-flash-records';
-const LS_LEVELS = 'english-flash-levels';
-const LS_FREE = 'english-flash-free';
-
 /** Le niveau 1 (Unit 4) est toujours celui du démarrage : l'évaluation d'abord. */
 let stage = 1, mode = 'routine', diff = 'moyen', duration = 60;
-let levels = {}, free = false;
-let player = { name: 'Alex' };
-let records = {};
+/** Le prénom reste dans l'onglet ; vide tant que rien n'est tapé. */
+let playerName = '';
 
 /** Paliers de départ, plafond, pénalité et bonus par niveau choisi. */
 const RULES = {
@@ -47,34 +43,16 @@ const famName = (k) => FAM[k] || STAGE_FAM[k] || k;
 
 /* ---------- mémoire locale ---------- */
 
-function loadPersisted() {
-  try {
-    const p = JSON.parse(localStorage.getItem(LS_PLAYER) || 'null');
-    if (p && typeof p.name === 'string' && p.name.trim()) player.name = p.name.trim().slice(0, 14);
-  } catch { /* on garde Alex */ }
-  try {
-    const r = JSON.parse(localStorage.getItem(LS_RECORDS) || '{}');
-    if (r && typeof r === 'object' && !Array.isArray(r)) records = r;
-  } catch { records = {}; }
-  try {
-    const l = JSON.parse(localStorage.getItem(LS_LEVELS) || '{}');
-    if (l && typeof l === 'object' && !Array.isArray(l)) levels = l;
-  } catch { levels = {}; }
-  try { free = localStorage.getItem(LS_FREE) === '1'; } catch { free = false; }
-}
-function saveLevels() {
-  try { localStorage.setItem(LS_LEVELS, JSON.stringify(levels)); } catch { /* quota */ }
-}
-function saveFree() {
-  try { localStorage.setItem(LS_FREE, free ? '1' : '0'); } catch { /* quota */ }
-}
-const bestOf = () => levels[player.name] || {};
-function savePlayer() {
-  try { localStorage.setItem(LS_PLAYER, JSON.stringify({ name: player.name })); } catch { /* quota */ }
-}
-function saveRecords() {
-  try { localStorage.setItem(LS_RECORDS, JSON.stringify(records)); } catch { /* quota */ }
-}
+const store = createStore();
+let { records, levels } = store.sync();
+let free = store.isFree();
+/** Le meilleur de cet onglet et de l'appareil, des deux côtés. */
+function syncBest() { ({ records, levels } = store.sync({ records, levels })); }
+
+window.addEventListener('storage', () => {
+  syncBest();
+  paintSetup();
+});
 
 /* ---------- son ---------- */
 
@@ -359,25 +337,21 @@ function finish() {
   $('sAcc').textContent = acc + '%';
   $('sSpeed').textContent = fr(Math.round(avg * 10) / 10) + 's';
 
-  const rec = records[player.name] = records[player.name] || {};
-  const key = (stage === 1 ? '' : 'L' + stage + ':') + mode + ':' + diff;
+  const key = recordKey(stage, mode, diff);
   if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch { /* ignore */ }
-  const wasOpen = isUnlocked(bestOf(), stage + 1, false);
+  const wasOpen = isUnlocked(levels, stage + 1, false);
+  if (!G.queue) levels = record(levels, stage, G.good, G.total);
+  const opened = stage < STAGES.length && !wasOpen && isUnlocked(levels, stage + 1, false);
+  const isRecord = G.total > 0 && G.score > (records[key] || 0);
   if (!G.queue) {
-    levels[player.name] = record(bestOf(), stage, G.good, G.total);
-    saveLevels();
-  }
-  const opened = stage < STAGES.length && !wasOpen && isUnlocked(bestOf(), stage + 1, false);
-  const isRecord = G.total > 0 && G.score > (rec[key] || 0);
-  if (!G.queue) {
-    rec[key] = Math.max(rec[key] || 0, G.score);
-    saveRecords();
+    records[key] = Math.max(records[key] || 0, G.score);
+    syncBest();
   }
   $('finalCap').textContent = G.queue
     ? 'points · rattrapage des erreurs'
     : isRecord
       ? 'NOUVEAU RECORD · palier ' + G.top
-      : 'points · record ' + DIFF_NAME[diff] + ' : ' + (rec[key] || 0) + ' · palier ' + G.top;
+      : 'points · record ' + DIFF_NAME[diff] + ' : ' + (records[key] || 0) + ' · palier ' + G.top;
   if (isRecord && !G.queue) sUp();
 
   const tags = $('chalTags');
@@ -442,10 +416,10 @@ function finish() {
 
   let msg;
   if (G.total === 0) msg = 'Rien de joué cette fois. On réessaie ?';
-  else if (acc >= 90 && avg < 3) msg = 'Rapide et juste, ' + player.name + '. Rien à dire.';
-  else if (acc >= 90) msg = 'Presque tout juste, ' + player.name + '. Maintenant, plus vite.';
+  else if (acc >= 90 && avg < 3) msg = LINES.fast(playerName);
+  else if (acc >= 90) msg = LINES.accurate(playerName);
   else if (acc >= 70) msg = 'Bonne manche. Regarde la liste en dessous et relance.';
-  else msg = 'On relit la leçon du cahier, ' + player.name + ', puis on relance une manche.';
+  else msg = LINES.slow(playerName);
   if (acc >= 90 && avg < 3.5 && diff !== 'expert') msg += ' Essaie la difficulté au-dessus.';
   if (opened) msg += ' Niveau ' + (stage + 1) + ' débloqué : ' + STAGES[stage].name + ' !';
   else if (!G.queue && stage < STAGES.length && !wasOpen && G.total < MIN_QUESTIONS && acc >= UNLOCK_PCT) {
@@ -498,10 +472,9 @@ function finish() {
 
 $('toSetup').addEventListener('click', () => {
   const n = $('pname').value.trim();
-  player.name = n === '' ? 'Championne' : n.charAt(0).toUpperCase() + n.slice(1);
-  savePlayer();
+  playerName = n.charAt(0).toUpperCase() + n.slice(1);
   paintSetup();
-  $('tagline').textContent = 'Le chrono tourne. À toi de jouer, ' + player.name + ' !';
+  $('tagline').textContent = LINES.tagline(playerName);
   $('who').classList.add('hide');
   $('setup').classList.remove('hide');
 });
@@ -542,10 +515,9 @@ function chip(cls, pressed, title, sub, data) {
 function paintStages() {
   const box = $('stages');
   box.replaceChildren();
-  const best = bestOf();
   STAGES.forEach((st) => {
-    const open = isUnlocked(best, st.n, free);
-    const pct = best[st.n];
+    const open = isUnlocked(levels, st.n, free);
+    const pct = levels[st.n];
     const sub = open
       ? st.sub + (pct ? ' · record ' + pct + ' %' : '')
       : '🔒 ' + UNLOCK_PCT + ' % au niveau ' + (st.n - 1) + ' pour ouvrir';
@@ -578,7 +550,7 @@ function paintDiffs() {
 }
 
 function paintSetup() {
-  if (!isUnlocked(bestOf(), stage, free)) stage = 1;
+  if (!isUnlocked(levels, stage, free)) stage = 1;
   paintStages(); paintModes(); paintDiffs(); checkVoice();
 }
 
@@ -586,7 +558,7 @@ $('stages').addEventListener('click', (e) => {
   const b = e.target.closest('.chip');
   if (!b) return;
   const n = +b.dataset.stage;
-  if (!isUnlocked(bestOf(), n, free)) {
+  if (!isUnlocked(levels, n, free)) {
     $('lockHint').classList.remove('flash'); void $('lockHint').offsetWidth; $('lockHint').classList.add('flash');
     return;
   }
@@ -595,7 +567,7 @@ $('stages').addEventListener('click', (e) => {
 });
 $('freeToggle').addEventListener('click', () => {
   free = !free;
-  saveFree();
+  store.saveFree(free);
   paintSetup();
 });
 
@@ -676,9 +648,6 @@ async function checkVersion() {
 }
 
 $('verNum').textContent = APP_VERSION;
-loadPersisted();
-$('pname').value = player.name;
-$('tagline').textContent = 'Le chrono tourne. À toi de jouer, ' + player.name + ' !';
 paintSetup();
 reset(null);
 checkVersion();
