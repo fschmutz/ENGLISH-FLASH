@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm';
 const root = new URL('../', import.meta.url);
 const sw = readFileSync(new URL('sw.js', root), 'utf8');
 const shell = [...sw.matchAll(/'\.\/([^']*)',?\n/g)].map((m) => m[1]);
+const CACHE = sw.match(/^const CACHE = '([^']+)';$/m)[1];
 
 /** Runs sw.js against stand-ins. `names` are the caches already on the origin. */
 function startWorker(names = []) {
@@ -52,4 +53,14 @@ test('what the service worker stores is never an unchecked copy of the browser c
 
   await run('fetch', { request: { method: 'GET', url: 'https://x.test/?x=1' } });
   assert.deepEqual(seen.asked, ['no-cache'], 'a page outside SHELL is stored without asking the server');
+});
+
+/** Caches of the other games on the same origin, one of them named like this one. */
+const OTHERS = ['flash-v8', 'racc-v5', 'physique-flash-v3', 'deonto-flash-2026.09.07.3', 'my-english-flash-v1'];
+
+test('a new build deletes the old caches of this game and no other', async () => {
+  assert.match(CACHE, /^english-flash-/, 'the old caches are found by this prefix');
+  const { seen, run } = startWorker([...OTHERS, 'english-flash-v1', 'english-flash-v3', 'english-flash-2026.12.25.1', CACHE]);
+  await run('activate');
+  assert.deepEqual([...seen.names], [...OTHERS, CACHE]);
 });

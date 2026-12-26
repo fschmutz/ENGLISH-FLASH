@@ -10,6 +10,7 @@
 - `js/store.js` est le seul module qui touche à `localStorage`, et un test échoue si un prénom y est écrit.
 - Le mode hors ligne d'une nouvelle version est rempli sans passer par le cache du navigateur, qui pouvait garder
   l'ancienne dix minutes et la figer.
+- Une mise à jour n'efface que les fichiers de ce jeu : les autres jeux du même site restent jouables hors ligne.
 
 ## 2026.11.14.3
 
