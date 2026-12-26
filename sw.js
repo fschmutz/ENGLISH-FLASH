@@ -12,6 +12,7 @@ const SHELL = [
   './js/progress.js',
   './js/store.js',
   './js/lines.js',
+  './js/reload.js',
   './js/fx.js',
   './js/version.js',
   './assets/favicon.svg',

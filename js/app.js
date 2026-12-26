@@ -5,6 +5,7 @@ import { STAGES, STAGE_MODES, STAGE_FAM } from './levels.js';
 import { record, isUnlocked, UNLOCK_PCT, MIN_QUESTIONS } from './progress.js';
 import { createStore, recordKey } from './store.js';
 import { LINES } from './lines.js';
+import { reloadLatest } from './reload.js';
 
 /** Une décimale à la française pour les secondes du récap. */
 const fr = (n) => (Math.round(n * 1e6) / 1e6).toString().replace('.', ',');
@@ -628,16 +629,8 @@ $('quit').addEventListener('click', () => { if (G.running) finish(); });
 
 /* ---------- version ---------- */
 
-function hardReload() {
-  const go = () => location.reload();
-  if (!navigator.serviceWorker) return go();
-  navigator.serviceWorker.getRegistrations()
-    .then((rs) => Promise.all(rs.map((r) => r.unregister())))
-    .then(go)
-    .catch(go);
-}
-$('reloadBtn').addEventListener('click', hardReload);
-$('reloadLatest').addEventListener('click', hardReload);
+$('reloadBtn').addEventListener('click', () => reloadLatest());
+$('reloadLatest').addEventListener('click', () => reloadLatest());
 
 async function checkVersion() {
   try {

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { fakeStorage, openGame } from './fake-page.mjs';
 
 const NAME = 'Zed';
+const tick = () => new Promise((done) => setImmediate(done));
 const stored = (s, what) => JSON.parse(s.data.get('english-flash-' + what) ?? 'null');
 const openLevels = ($) => $('stages').children.filter((b) => !b.className.includes('locked')).length;
 
@@ -115,4 +116,13 @@ test('the parent switch is remembered', async () => {
   $('freeToggle').click();
   assert.equal(openLevels($), 5);
   assert.equal(openLevels((await openGame(s)).$), 5);
+});
+
+test('both reload buttons load the page again', async () => {
+  for (const id of ['reloadBtn', 'reloadLatest']) {
+    const { $, page } = await openGame(fakeStorage());
+    $(id).click();
+    await tick();
+    assert.equal(page.reloads, 1, id);
+  }
 });
