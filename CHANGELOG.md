@@ -8,6 +8,8 @@
 - Les records et la réussite par niveau valent pour l'appareil, plus pour un prénom. Le meilleur de chaque ancien
   tableau est repris : aucun record perdu, aucun niveau refermé.
 - `js/store.js` est le seul module qui touche à `localStorage`, et un test échoue si un prénom y est écrit.
+- Le mode hors ligne d'une nouvelle version est rempli sans passer par le cache du navigateur, qui pouvait garder
+  l'ancienne dix minutes et la figer.
 
 ## 2026.11.14.3
 

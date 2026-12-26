@@ -20,7 +20,11 @@ const SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+    /* `reload` skips the browser's own cache (Pages allows it 10 minutes): without it a
+       new CACHE could be filled with the files of the previous build, and keep them. */
+    caches.open(CACHE)
+      .then((c) => c.addAll(SHELL.map((path) => new Request(path, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -46,7 +50,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;
-      return fetch(req).then((res) => {
+      return fetch(req, { cache: 'no-cache' }).then((res) => {
         if (res && res.ok && url.origin === self.location.origin) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy));
