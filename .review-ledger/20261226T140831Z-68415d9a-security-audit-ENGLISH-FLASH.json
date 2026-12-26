@@ -1,0 +1,49 @@
+{
+ "ts": "2026-12-26T14:08:31Z",
+ "skill": "security-audit",
+ "session": "68415d9a-8b2f-419f-b6e2-572523803212",
+ "reader": "author",
+ "verdict": "clean",
+ "findings_open": 0,
+ "report": "Focused read of the diff: stored keys and values are filtered by shape and number, typed text reaches the page through textContent only, CSP unchanged, cache deletion limited to this game's prefix. No dependencies.",
+ "reason": "",
+ "fallback": false,
+ "repos": [
+  {
+   "repo": "ENGLISH-FLASH",
+   "remote": "git@github.com:fschmutz/ENGLISH-FLASH.git",
+   "from": "84916d8388859a560d60d2d6cf9420163349020a",
+   "to": "7ec598c71164985c72efeb66fe7766224854d161",
+   "commits": [
+    {
+     "sha": "c780e599f9d7b61a1cb68716fad05d3c5304b3d6",
+     "patch_id": "1e59c8c0f2ab939a37bfb1d3c6c003ada5eb575d"
+    },
+    {
+     "sha": "05b4dcdfe3639079186ce1d7fd490274d7566fef",
+     "patch_id": "95f8ecbd7988cd51480425a23c93f9cc68034a35"
+    },
+    {
+     "sha": "6e3ce5d3a1e50a7121c2b7804508e3ff7f6bb50f",
+     "patch_id": "8be2a19b62dda5c37e44595b5e17fd16cdfada21"
+    },
+    {
+     "sha": "cb88264a3d0645910bbaf0e6d7c52ecb029afa45",
+     "patch_id": "edcc44cc04af7ad6850ab8b00c0346643e3867a6"
+    },
+    {
+     "sha": "412fde5e3bb2354a0e3ac909bafb1d2825c05451",
+     "patch_id": "3ba7b5c706abde1cf1d595877d357682a2fed682"
+    },
+    {
+     "sha": "4336d3e37a18d6d1c7010460a38e7f8cd8e8918b",
+     "patch_id": "881462eb8d256ee145c65e3be602d040ed015016"
+    },
+    {
+     "sha": "7ec598c71164985c72efeb66fe7766224854d161",
+     "patch_id": "8b4c61016ceb1b82ee72d4f2420cc486e32e332e"
+    }
+   ]
+  }
+ ]
+}
