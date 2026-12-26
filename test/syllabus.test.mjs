@@ -35,7 +35,7 @@ test('chaque expression a un sens français', () => {
   for (const w of FREE_TIME) assert.ok(w.fr && w.fr.length > 2, w.what);
 });
 
-/** Rien d'inadapté à une élève de 11 ans ne doit pouvoir sortir du générateur. */
+/** Rien d'inadapté à des élèves de 6e ne doit pouvoir sortir du générateur. */
 const DENY = /\b(kill|die|dead|blood|gun|beer|wine|drunk|sexy|stupid|idiot|hate|fuck|shit|damn)\b/i;
 
 test('aucun énoncé ni option ne contient de mot inadapté', () => {

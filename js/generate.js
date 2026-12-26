@@ -1,5 +1,5 @@
 /**
- * Générateurs de questions d'anglais — Unit 4 « My daily routine » (6ème).
+ * Générateurs de questions d'anglais — Unit 4 « My daily routine » (6e).
  * Navigateur + Node (node --test). Pas de DOM, pas de réseau.
  *
  * Tout le contenu vient d'un cahier d'anglais de 6e (fiche « Je sais dire et écrire… ») :
@@ -42,7 +42,7 @@ export function norm(s) {
 export const FAM_KEYS = ['routine', 'free', 'present', 'poss', 'time', 'spell', 'mix'];
 
 /**
- * D'où vient chaque item : la page du cahier (photo de l'album) et la rubrique.
+ * D'où vient chaque item : la page du cahier et la rubrique.
  * Chaque question porte `src` (une ou plusieurs pages, séparées par « · ») et `topic`.
  * test/sources.test.mjs refuse une question sans source ou hors des thèmes de l'Unit 4.
  */

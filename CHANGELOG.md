@@ -49,7 +49,7 @@ Niveau 1 recentré sur la fiche de révision de l'Unit 4, rien d'autre.
 
 ## 2026.11.14.1
 
-Première version : Unit 4 *My daily routine*.
+Première version, pour réviser une évaluation d'anglais de 6e : Unit 4 *My daily routine*.
 
 Sept entraînements tirés de la fiche « Je sais dire et écrire… » du cahier : les vocabox *Morning routine*,
 *Daily routine* et *Free time activities*, le présent simple aux trois formes, les déterminants possessifs,

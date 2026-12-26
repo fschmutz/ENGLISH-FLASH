@@ -20,8 +20,8 @@ Le programme vient d'un cahier d'anglais de 6e, Unit 4 *My daily routine* : la f
 [SYLLABUS.md](SYLLABUS.md), et un test refuse une banque de questions qui s'en écarte. Un cran au-dessus du
 cahier : c'est de l'entraînement, pas une recopie des exercices.
 
-Au-dessus, quatre niveaux pour une élève qui parle déjà presque comme une native et veut l'anglais d'une
-école britannique exigeante : jusqu'au GCSE puis au-delà.
+Au-dessus, quatre niveaux pour des élèves déjà très à l'aise en anglais, qui visent l'anglais d'une école
+britannique exigeante : jusqu'au GCSE puis au-delà.
 
 ## Screenshots
 

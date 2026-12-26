@@ -1,4 +1,4 @@
-# Programme — Unit 4 « My daily routine » (6ème)
+# Programme — Unit 4 « My daily routine » (6e)
 
 Ce que couvre l'évaluation, recopié de la fiche « Je sais dire et écrire… » du cahier d'anglais et des
 vocabox collées dans le cahier. Le jeu ne pose rien qui ne soit pas ici ou tout près.
@@ -129,7 +129,7 @@ Pronoms possessifs (sans nom après) : mine, yours, his, hers, its, ours, theirs
 ## Niveaux 2 à 5 (au-dessus de l'évaluation)
 
 Le niveau 1 est ce programme, et seulement lui. Les niveaux suivants suivent le programme anglais
-(National Curriculum, Key Stage 3 puis GCSE English Language), pour une élève presque native :
+(National Curriculum, Key Stage 3 puis GCSE English Language), pour des élèves déjà très à l'aise en anglais :
 
 | Niveau | Grammaire et langue | Transversal |
 | --- | --- | --- |
